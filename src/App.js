@@ -47,11 +47,11 @@ export const StyledRoundButton = styled.button`
   padding: 10px;
   border-radius: 100%;
   border: none;
-  background-color: var(--primary);
+  background-color: #fee921;
   padding: 10px;
   font-weight: bold;
   font-size: 15px;
-  color: var(--primary-text);
+  color: black;
   width: 30px;
   height: 30px;
   cursor: pointer;
@@ -114,31 +114,10 @@ function App() {
   const blockchain = useSelector((state) => state.blockchain);
   const data = useSelector((state) => state.data);
   const [claimingNft, setClaimingNft] = useState(false);
-  const [feedback, setFeedback] = useState(`Click buy to mint your NFT.`);
+  const [feedback, setFeedback] = useState(<img className="mint-price" src={mintPrice}></img>);
   const [mintAmount, setMintAmount] = useState(1);
   const [counter, setCounter] = useState(0);
 
-  const increment = () => {
-    setCounter((prev) => {
-      if (prev == 3 || prev == null) {
-        return prev;
-      }
-      else {
-        return prev + 1;
-      }
-  })
-  }
-
-  const decrement = () => {
-    setCounter((prev) => {
-      if (prev == 0 || prev == null) {
-        return prev;
-      }
-      else {
-        return prev - 1;
-      }
-  })
-  }
   const [CONFIG, SET_CONFIG] = useState({
     CONTRACT_ADDRESS: "",
     SCAN_LINK: "",
@@ -168,7 +147,8 @@ function App() {
     setFeedback(`Minting your ${CONFIG.NFT_NAME}...`);
     setClaimingNft(true);
     blockchain.smartContract.methods
-      .mint(mintAmount)
+    // Change the method below depending on the phase of the mint
+      .PublicMint(mintAmount)
       .send({
         gasLimit: String(totalGasLimit),
         to: CONFIG.CONTRACT_ADDRESS,
@@ -200,8 +180,8 @@ function App() {
 
   const incrementMintAmount = () => {
     let newMintAmount = mintAmount + 1;
-    if (newMintAmount > 10) {
-      newMintAmount = 10;
+    if (newMintAmount > 3) {
+      newMintAmount = 3;
     }
     setMintAmount(newMintAmount);
   };
@@ -232,216 +212,6 @@ function App() {
   }, [blockchain.account]);
 
   return (
-    // <s.Screen>
-    //   <s.Container
-    //     flex={1}
-    //     ai={"center"}
-    //     style={{ padding: 24, backgroundColor: "var(--primary)" }}
-    //     image={CONFIG.SHOW_BACKGROUND ? "/config/images/bg.svg" : null}
-    //   >
-    //     <StyledLogo alt={"logo"} src={"/config/images/logo.png"} />
-    //     <s.SpacerSmall />
-    //     <ResponsiveWrapper flex={1} style={{ padding: 24 }} test>
-    //       {/* <s.Container flex={1} jc={"center"} ai={"center"}>
-    //         <StyledImg alt={"example"} src={"/config/images/example.gif"} />
-    //       </s.Container> */}
-    //       <s.SpacerLarge />
-    //       <s.Container
-    //         flex={2}
-    //         jc={"center"}
-    //         ai={"center"}
-    //         style={{
-    //           backgroundColor: "var(--accent)",
-    //           padding: 24,
-    //           borderRadius: 24,
-    //           border: "4px dashed var(--secondary)",
-    //           boxShadow: "0px 5px 11px 2px rgba(0,0,0,0.7)",
-    //         }}
-    //       >
-    //         <s.TextTitle
-    //           style={{
-    //             textAlign: "center",
-    //             fontSize: 50,
-    //             fontWeight: "bold",
-    //             color: "var(--accent-text)",
-    //           }}
-    //         >
-    //           {data.totalSupply} / {CONFIG.MAX_SUPPLY}
-    //         </s.TextTitle>
-    //         <s.TextDescription
-    //           style={{
-    //             textAlign: "center",
-    //             color: "var(--primary-text)",
-    //           }}
-    //         >
-    //           <StyledLink target={"_blank"} href={CONFIG.SCAN_LINK}>
-    //             {truncate(CONFIG.CONTRACT_ADDRESS, 15)}
-    //           </StyledLink>
-    //         </s.TextDescription>
-    //         <s.SpacerSmall />
-    //         {Number(data.totalSupply) >= CONFIG.MAX_SUPPLY ? (
-    //           <>
-    //             <s.TextTitle
-    //               style={{ textAlign: "center", color: "var(--accent-text)" }}
-    //             >
-    //               The sale has ended.
-    //             </s.TextTitle>
-    //             <s.TextDescription
-    //               style={{ textAlign: "center", color: "var(--accent-text)" }}
-    //             >
-    //               You can still find {CONFIG.NFT_NAME} on
-    //             </s.TextDescription>
-    //             <s.SpacerSmall />
-    //             <StyledLink target={"_blank"} href={CONFIG.MARKETPLACE_LINK}>
-    //               {CONFIG.MARKETPLACE}
-    //             </StyledLink>
-    //           </>
-    //         ) : (
-    //           <>
-    //             <s.TextTitle
-    //               style={{ textAlign: "center", color: "var(--accent-text)" }}
-    //             >
-    //               1 {CONFIG.SYMBOL} costs {CONFIG.DISPLAY_COST}{" "}
-    //               {CONFIG.NETWORK.SYMBOL}.
-    //             </s.TextTitle>
-    //             <s.SpacerXSmall />
-    //             <s.TextDescription
-    //               style={{ textAlign: "center", color: "var(--accent-text)" }}
-    //             >
-    //               Excluding gas fees.
-    //             </s.TextDescription>
-    //             <s.SpacerSmall />
-    //             {blockchain.account === "" ||
-    //             blockchain.smartContract === null ? (
-    //               <s.Container ai={"center"} jc={"center"}>
-    //                 <s.TextDescription
-    //                   style={{
-    //                     textAlign: "center",
-    //                     color: "var(--accent-text)",
-    //                   }}
-    //                 >
-    //                   Connect to the {CONFIG.NETWORK.NAME} network
-    //                 </s.TextDescription>
-    //                 <s.SpacerSmall />
-    //                 <StyledButton
-    //                   onClick={(e) => {
-    //                     e.preventDefault();
-    //                     dispatch(connect());
-    //                     getData();
-    //                   }}
-    //                 >
-    //                   CONNECT
-    //                 </StyledButton>
-    //                 {blockchain.errorMsg !== "" ? (
-    //                   <>
-    //                     <s.SpacerSmall />
-    //                     <s.TextDescription
-    //                       style={{
-    //                         textAlign: "center",
-    //                         color: "var(--accent-text)",
-    //                       }}
-    //                     >
-    //                       {blockchain.errorMsg}
-    //                     </s.TextDescription>
-    //                   </>
-    //                 ) : null}
-    //               </s.Container>
-    //             ) : (
-    //               <>
-    //                 <s.TextDescription
-    //                   style={{
-    //                     textAlign: "center",
-    //                     color: "var(--accent-text)",
-    //                   }}
-    //                 >
-    //                   {feedback}
-    //                 </s.TextDescription>
-    //                 <s.SpacerMedium />
-    //                 <s.Container ai={"center"} jc={"center"} fd={"row"}>
-    //                   <StyledRoundButton
-    //                     style={{ lineHeight: 0.4 }}
-    //                     disabled={claimingNft ? 1 : 0}
-    //                     onClick={(e) => {
-    //                       e.preventDefault();
-    //                       decrementMintAmount();
-    //                     }}
-    //                   >
-    //                     -
-    //                   </StyledRoundButton>
-    //                   <s.SpacerMedium />
-    //                   <s.TextDescription
-    //                     style={{
-    //                       textAlign: "center",
-    //                       color: "var(--accent-text)",
-    //                     }}
-    //                   >
-    //                     {mintAmount}
-    //                   </s.TextDescription>
-    //                   <s.SpacerMedium />
-    //                   <StyledRoundButton
-    //                     disabled={claimingNft ? 1 : 0}
-    //                     onClick={(e) => {
-    //                       e.preventDefault();
-    //                       incrementMintAmount();
-    //                     }}
-    //                   >
-    //                     +
-    //                   </StyledRoundButton>
-    //                 </s.Container>
-    //                 <s.SpacerSmall />
-    //                 <s.Container ai={"center"} jc={"center"} fd={"row"}>
-    //                   <StyledButton
-    //                     disabled={claimingNft ? 1 : 0}
-    //                     onClick={(e) => {
-    //                       e.preventDefault();
-    //                       claimNFTs();
-    //                       getData();
-    //                     }}
-    //                   >
-    //                     {claimingNft ? "BUSY" : "BUY"}
-    //                   </StyledButton>
-    //                 </s.Container>
-    //               </>
-    //             )}
-    //           </>
-    //         )}
-    //         <s.SpacerMedium />
-    //       </s.Container>
-    //       <s.SpacerLarge />
-    //       <s.Container flex={1} jc={"center"} ai={"center"}>
-    //         <StyledImg
-    //           alt={"example"}
-    //           src={"/config/images/example.gif"}
-    //           style={{ transform: "scaleX(-1)" }}
-    //         />
-    //       </s.Container>
-    //     </ResponsiveWrapper>
-    //     <s.SpacerMedium />
-    //     <s.Container jc={"center"} ai={"center"} style={{ width: "70%" }}>
-    //       <s.TextDescription
-    //         style={{
-    //           textAlign: "center",
-    //           color: "var(--primary-text)",
-    //         }}
-    //       >
-    //         Please make sure you are connected to the right network (
-    //         {CONFIG.NETWORK.NAME} Mainnet) and the correct address. Please note:
-    //         Once you make the purchase, you cannot undo this action.
-    //       </s.TextDescription>
-    //       <s.SpacerSmall />
-    //       <s.TextDescription
-    //         style={{
-    //           textAlign: "center",
-    //           color: "var(--primary-text)",
-    //         }}
-    //       >
-    //         We have set the gas limit to {CONFIG.GAS_LIMIT} for the contract to
-    //         successfully mint your NFT. We recommend that you don't lower the
-    //         gas limit.
-    //       </s.TextDescription>
-    //     </s.Container>
-    //   </s.Container>
-    // </s.Screen>
     <div className="App">
       <header className="App-header">
         <div className='top-banner'>
@@ -452,40 +222,25 @@ function App() {
           </div>
         </div>
       </header>
-      <div>
+      <div className="padding">
         <div className='mint-box'>
-          {/* <div className='mint-window'>
-            <img src={mintWindow}></img>
-          </div> */}
           <div className='mega-gif'>
             <img src={megaGif}></img>
           </div>
-          <div className='wallet-connect'>
-            {/* <div className='wallet-connect-border'>
-              <img src={walletConnectBorder}></img>
-            </div> */}
+          <div >
             {blockchain.account === "" ||
             blockchain.smartContract === null ? 
             (
             <s.Container ai={"center"} jc={"center"}>
-              <s.TextDescription
-                style={{
-                  textAlign: "center",
-                  color: "var(--accent-text)",
-                }}
-              >
-                Connect to the {CONFIG.NETWORK.NAME} network
-              </s.TextDescription>
               <s.SpacerSmall />
-              <StyledButton
-                onClick={(e) => {
-                  e.preventDefault();
-                  dispatch(connect());
-                  getData();
-                }}
-              >
-                CONNECT
-              </StyledButton>
+                <div className='wallet-connect'>
+                  <button className="wallet-connect-text" onClick={(e) => {
+                      e.preventDefault();
+                      dispatch(connect());
+                      getData();
+                    }}>  
+                  </button>
+                </div>
               {blockchain.errorMsg !== "" ? (
               <>
                 <s.SpacerSmall />
@@ -506,7 +261,10 @@ function App() {
                 <s.TextDescription
                   style={{
                     textAlign: "center",
+                    display: "flex",
                     color: "var(--accent-text)",
+                    justifyContent: "center",
+                    alignItems: "center",
                   }}
                 >
                   {feedback}
@@ -545,16 +303,6 @@ function App() {
                 </s.Container>
                 <s.SpacerSmall />
                 <s.Container ai={"center"} jc={"center"} fd={"row"}>
-                  {/* <StyledButton
-                    disabled={claimingNft ? 1 : 0}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      claimNFTs();
-                      getData();
-                    }}
-                  >
-                    {claimingNft ? "BUSY" : "BUY"}
-                  </StyledButton> */}
                   <div className='mint-button'>
                     <button disabled={claimingNft ? 1 : 0}
                     onClick={(e) => {
@@ -562,7 +310,7 @@ function App() {
                       claimNFTs();
                       getData();
                     }}>
-                      <img src={mintButton}></img>
+                      <div className="mint-button-button"></div>
                     </button>
                   </div>
                 </s.Container>

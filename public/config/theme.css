@@ -16,9 +16,17 @@
   background-repeat: repeat;
 }
 
-* {
-  box-sizing: border-box;
+.padding {
+  padding: 5px;
 }
+
+.mint-price {
+  width: 100%;
+  margin-top: -20px;
+  object-fit: contain;
+  max-height: 30px;
+}
+
 
 .container {
   padding-right: 15em;
@@ -40,6 +48,19 @@
   height: 68px;
 }
 
+#decrement {
+  background: url('./images/M404_WINDOW_-_select.png') no-repeat center;
+  background-size: contain;
+  width: 15px;
+  height: 15px;
+}
+
+#increment {
+  background: url('./images/M404_WINDOW_+_select.png') no-repeat center;
+  background-size: contain;
+  width: 15px;
+  height: 15px;
+}
 
 .mint-box {
   display: flex;
@@ -51,6 +72,7 @@
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
+  padding: 25px;
 }
 
 
@@ -69,8 +91,35 @@
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
-  padding: 3em;
-  margin-top: -2em;
+  max-width: contain;
+  width: 35vw;
+  transition: all 0.4s;
+}
+
+.wallet-connect-text {
+  background: url("./images/M404_WINDOW_CONNECT_text.png") center no-repeat;
+  background-size: contain;
+  height: 10vh;
+  max-width: 30vw;
+  min-width: 20vw;
+  border: none;
+  transition: all 0.3s;
+}
+
+
+.wallet-connect-text:hover {
+  background: url("./images/M404_WINDOW_CONNECT_text_select.png") center no-repeat;
+  background-size: contain;
+  transform: scale(1.02);
+}
+
+.wallet-connect:hover {
+  transform: scale(1.05);
+}
+
+.wallet-connect:hover,
+.wallet-connect-text:hover {
+  cursor: pointer;
 }
 
 .wallet-connect-border img{
@@ -109,10 +158,6 @@
   width: 18em;
 }
 
-.mint-price {
-  padding-right: 18em;
-  
-}
 
 .mint-price img {
   max-width: 10em;
@@ -138,6 +183,23 @@
 
 .mint-button {
   display: flex;
+}
+
+.mint-button button:hover {
+  cursor: pointer;
+}
+
+.mint-button-button {
+  background: url('./images/M404_WINDOW_button_MINT.png') no-repeat center;
+  background-size: contain;
+  height: 100px;
+  width: 200px;
+  transition: 0.4s all;
+}
+
+.mint-button-button:hover {
+  background: url("./images/M404_WINDOW_button_MINT_select.png") no-repeat center;
+  background-size: contain;
 }
 
 .mint-button button {
@@ -224,9 +286,6 @@
     max-width: 30vw !important;
   }
 
-  .mint-price img {
-
-  }
 
   .mint-counter {
     max-width: 28vw;
@@ -245,6 +304,12 @@
       padding-right: 0;
   }
 }
+
+@media(min-width:878px) {
+  .wallet-connect {
+    margin-bottom: 50px;
+  }
+}
   
 @media(max-width: 700px) {
  div.mega-gif > img {
@@ -259,6 +324,21 @@
     height: 14px;
   }
 
+  .mint-price {
+    height: 25px;
+  }
+
+  .mint-button-button {
+    width: 150px;
+  }
+
+}
+
+@media(max-width: 574px) {
+  .mint-price {
+    height: 20px;
+    margin-top: 0;
+  }
 }
 
 @media(max-width: 500px) {
