@@ -149,6 +149,7 @@ function App() {
 
     if (Date.now() < '1671134400000') {
       setFeedback("Mint hasn't started.")
+      setClaimingNft(false);
     }
 
     if (Date.now() > '1671134400000') {
