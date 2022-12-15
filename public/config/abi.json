@@ -112,6 +112,19 @@
 		"inputs": [
 			{
 				"internalType": "address",
+				"name": "wallet",
+				"type": "address"
+			}
+		],
+		"name": "reserveTokens",
+		"outputs": [],
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "address",
 				"name": "from",
 				"type": "address"
 			},
@@ -527,7 +540,7 @@
 				"type": "address"
 			}
 		],
-		"name": "isOnTierTwoList",
+		"name": "isOnTierOneList",
 		"outputs": [
 			{
 				"internalType": "bool",
@@ -546,7 +559,7 @@
 				"type": "address"
 			}
 		],
-		"name": "isOnWhitelist",
+		"name": "isOnTierTwoList",
 		"outputs": [
 			{
 				"internalType": "bool",
@@ -612,6 +625,19 @@
 	{
 		"inputs": [],
 		"name": "MAX_TIER_TWO_MINT",
+		"outputs": [
+			{
+				"internalType": "uint256",
+				"name": "",
+				"type": "uint256"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [],
+		"name": "MAX_TOKENS_PER_WALLET",
 		"outputs": [
 			{
 				"internalType": "uint256",
@@ -753,6 +779,19 @@
 	},
 	{
 		"inputs": [],
+		"name": "TEAM_RESERVE",
+		"outputs": [
+			{
+				"internalType": "uint256",
+				"name": "",
+				"type": "uint256"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [],
 		"name": "TIER_ONE_SALE_PRICE",
 		"outputs": [
 			{
@@ -766,33 +805,7 @@
 	},
 	{
 		"inputs": [],
-		"name": "TIER_ONE_SUPPLY",
-		"outputs": [
-			{
-				"internalType": "uint256",
-				"name": "",
-				"type": "uint256"
-			}
-		],
-		"stateMutability": "view",
-		"type": "function"
-	},
-	{
-		"inputs": [],
 		"name": "TIER_TWO_SALE_PRICE",
-		"outputs": [
-			{
-				"internalType": "uint256",
-				"name": "",
-				"type": "uint256"
-			}
-		],
-		"stateMutability": "view",
-		"type": "function"
-	},
-	{
-		"inputs": [],
-		"name": "TIER_TWO_SUPPLY",
 		"outputs": [
 			{
 				"internalType": "uint256",
@@ -946,6 +959,25 @@
 			}
 		],
 		"name": "totalTierTwoMint",
+		"outputs": [
+			{
+				"internalType": "uint256",
+				"name": "",
+				"type": "uint256"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "address",
+				"name": "",
+				"type": "address"
+			}
+		],
+		"name": "walletTokenCount",
 		"outputs": [
 			{
 				"internalType": "uint256",

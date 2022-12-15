@@ -1,18 +1,18 @@
 {
-  "CONTRACT_ADDRESS": "0x2C4107918Fa51C55360c2Fdb7f0fC7CF9b0a5c0A",
-  "SCAN_LINK": "https://goerli.etherscan.io/address/0x2C4107918Fa51C55360c2Fdb7f0fC7CF9b0a5c0A",
+  "CONTRACT_ADDRESS": "0xda642dD0E6209Fb7C21F66ec25bcCA7b56dB7f2d",
+  "SCAN_LINK": "https://etherscan.io/token/0xda642dD0E6209Fb7C21F66ec25bcCA7b56dB7f2d",
   "NETWORK": {
-    "NAME": "Goerli test network",
-    "SYMBOL": "GoerliETH",
-    "ID": 5
+    "NAME": "Ethereum Mainnet",
+    "SYMBOL": "ETH",
+    "ID": 1
   },
-  "NFT_NAME": "Tester",
-  "SYMBOL": "TSTRR",
-  "MAX_SUPPLY": 6,
-  "WEI_COST": 1000000000000000,
-  "DISPLAY_COST": 0.001,
+  "NFT_NAME": "MEGA 404 Fridge",
+  "SYMBOL": "MEGA404",
+  "MAX_SUPPLY": 404,
+  "WEI_COST": 30000000000000000,
+  "DISPLAY_COST": 0.03,
   "GAS_LIMIT": 285000,
-  "MARKETPLACE": "Opeansea",
-  "MARKETPLACE_LINK": "https://opensea.io/collection/nerdy-coder-clones",
+  "MARKETPLACE": "Opensea",
+  "MARKETPLACE_LINK": "https://opensea.io/collection/mega-404-fridge",
   "SHOW_BACKGROUND": true
 }
