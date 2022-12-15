@@ -1,0 +1,299 @@
+:root {
+  --primary: white;
+  --primary-text: #1a1a1a;
+  --secondary: #ff1dec;
+  --secondary-text: #ffffff;
+  --accent: #505050;
+  --accent-text: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+ }
+
+.App {
+  background-image: url('./images/M404_GRID.svg');
+  background-repeat: repeat;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.container {
+  padding-right: 15em;
+}
+
+.top-banner img {
+  max-width: 100%;
+  height: 68px;
+}
+
+.header-logo {
+  background-image: url( './images/M404_HEADER_bar.png' );
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+.header-logo img {
+  height: 68px;
+}
+
+
+.mint-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-top: 4em;
+  background-image: url( './images/M404_WINDOW_MINT_WINDOW.png' );
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+
+.mega-gif img{
+  max-width: 630px;
+  height: auto;
+  /* margin-left: -48em;
+  margin-top: 2em; */
+}
+
+.wallet-connect {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-image: url('./images/M404_WINDOW_button_connect.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  padding: 3em;
+  margin-top: -2em;
+}
+
+.wallet-connect-border img{
+  max-width: 500px;
+  /* margin-left: -45em;
+  margin-top: 23em; */
+}
+
+.wallet-connect-button {
+  padding: 2.3em;
+}
+
+.wallet-connect-button img {
+  max-width: 25em;
+}
+
+.wallet-connect-button button {
+  background: transparent;
+  border: none;
+  
+}
+
+.mint-section {
+  display: flex;
+  margin-bottom: 4em;
+}
+
+.mint-counter {
+  background-image: url('./images/M404_WINDOW_number_frame.png');
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  width: 18em;
+}
+
+.mint-price {
+  padding-right: 18em;
+  
+}
+
+.mint-price img {
+  max-width: 10em;
+}
+
+
+.mint-minus-button button {
+  /* margin-left: -51em;
+  margin-top: 42em; */
+  background: transparent;
+  border: none;
+  display: flex;
+}
+
+.mint-plus-button button {
+  /* margin-left: -37em;
+  margin-top: 42.3em; */
+  border: none;
+  background: transparent;
+  display: flex;
+}
+
+
+.mint-button {
+  display: flex;
+}
+
+.mint-button button {
+  border: none;
+  background: transparent;
+}
+
+.mint-button img {
+  max-width: 15em;
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 3em;
+  max-width: 100%;
+}
+
+.terms-and-conditions button {
+  border: none;
+  background:transparent;
+}
+
+.terms-and-conditions img {
+  max-width: 12em;
+}
+
+.bam-productions button {
+  margin-left: 2em;
+  border: none;
+  background:transparent;
+}
+
+.bam-productions img {
+  max-width: 15em;
+}
+
+.socials button {
+  margin-top: -2em;
+  margin-right: 2em;
+  border: none;
+  background:transparent;
+}
+
+.mega-gif {
+  display: flex;
+  justify-content: center;
+}
+
+
+@media (max-width: 1024px) {
+  
+  .footer div {
+    margin: 5px 0;
+    padding: 5px 0;
+  }
+
+  .bam-productions button {
+    margin-left: 0;
+  }
+
+  .socials {
+    padding: 35px 20px !important;
+  }
+
+  .socials button {
+    margin-right: 0;
+  }
+
+  .mega-gif img {
+    max-width: 65vw;
+  }
+
+  .wallet-connect {
+
+  }
+
+  .wallet-connect-button button {
+
+  }
+
+  .wallet-connect-button img {
+    max-width: 30vw !important;
+  }
+
+  .mint-price img {
+
+  }
+
+  .mint-counter {
+    max-width: 28vw;
+  }
+
+  .mint-button img {
+    max-width: 19vw;
+  }
+  
+  .footer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .mint-price {
+      padding-right: 0;
+  }
+}
+  
+@media(max-width: 700px) {
+ div.mega-gif > img {
+  width: 75%;
+ }
+
+ div > div.wallet-connect {
+  padding: 10px;
+ }
+
+  div.mint-price > img {
+    height: 14px;
+  }
+
+}
+
+@media(max-width: 500px) {
+   div.wallet-connect > div {
+    padding: 1.2em 0 1.45em;
+   }
+
+   div.mint-price > img {
+    height: 12px;
+  }
+
+  div.mint-section > div.mint-counter > div.total-mint-amount > h3 {
+    font-size: 0.8em;
+  }
+
+  #root > div > footer > div > div.bam-productions > button > img {
+    width: 160px;
+  }
+
+  #root > div > footer > div > div.terms-and-conditions > button > img {
+    width: 180px;
+  }
+
+  .socials button img {
+    width: 40px;
+  }
+}
+
+@media(max-width: 415px) {
+  div.wallet-connect > div {
+    padding: 15px 5px;
+    display: flex;
+  }
+  div > div.wallet-connect {
+    padding: 10px 0;
+  }
+}
+

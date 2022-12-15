@@ -1,0 +1,18 @@
+{
+  "CONTRACT_ADDRESS": "0x2C4107918Fa51C55360c2Fdb7f0fC7CF9b0a5c0A",
+  "SCAN_LINK": "https://goerli.etherscan.io/address/0x2C4107918Fa51C55360c2Fdb7f0fC7CF9b0a5c0A",
+  "NETWORK": {
+    "NAME": "Goerli test network",
+    "SYMBOL": "GoerliETH",
+    "ID": 5
+  },
+  "NFT_NAME": "Tester",
+  "SYMBOL": "TSTRR",
+  "MAX_SUPPLY": 6,
+  "WEI_COST": 1000000000000000,
+  "DISPLAY_COST": 0.001,
+  "GAS_LIMIT": 285000,
+  "MARKETPLACE": "Opeansea",
+  "MARKETPLACE_LINK": "https://opensea.io/collection/nerdy-coder-clones",
+  "SHOW_BACKGROUND": true
+}
