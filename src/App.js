@@ -146,6 +146,66 @@ function App() {
     console.log("Gas limit: ", totalGasLimit);
     setFeedback(`Minting your ${CONFIG.NFT_NAME}...`);
     setClaimingNft(true);
+
+    if (Date.now() < '1671134400000') {
+      setFeedback("Mint hasn't started.")
+    }
+
+    if (Date.now() > '1671134400000') {
+      //mint start
+
+      if (Date.now() < '1671138000000') {
+      //phase 1 8-9pmUTC
+      blockchain.smartContract.methods
+    // Change the method below depending on the phase of the mint
+      .TierOneMint(mintAmount)
+      .send({
+        gasLimit: String(totalGasLimit),
+        to: CONFIG.CONTRACT_ADDRESS,
+        from: blockchain.account,
+        value: totalCostWei,
+      })
+      .once("error", (err) => {
+        console.log(err);
+        setFeedback("Sorry, something went wrong please try again later.");
+        setClaimingNft(false);
+      })
+      .then((receipt) => {
+        console.log(receipt);
+        setFeedback(
+          `WOW, the ${CONFIG.NFT_NAME} is yours! go visit Opensea.io to view it.`
+        );
+        setClaimingNft(false);
+        dispatch(fetchData(blockchain.account));
+      });
+      }
+      if (Date.now() > '1671138000000') {
+      //phase 2 9pmUTC
+      blockchain.smartContract.methods
+    // Change the method below depending on the phase of the mint
+      .PublicMint(mintAmount)
+      .send({
+        gasLimit: String(totalGasLimit),
+        to: CONFIG.CONTRACT_ADDRESS,
+        from: blockchain.account,
+        value: totalCostWei,
+      })
+      .once("error", (err) => {
+        console.log(err);
+        setFeedback("Sorry, something went wrong please try again later.");
+        setClaimingNft(false);
+      })
+      .then((receipt) => {
+        console.log(receipt);
+        setFeedback(
+          `WOW, the ${CONFIG.NFT_NAME} is yours! go visit Opensea.io to view it.`
+        );
+        setClaimingNft(false);
+        dispatch(fetchData(blockchain.account));
+      });
+      }
+    }
+    
     blockchain.smartContract.methods
     // Change the method below depending on the phase of the mint
       .PublicMint(mintAmount)
